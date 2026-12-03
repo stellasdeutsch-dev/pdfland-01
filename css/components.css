@@ -1,0 +1,176 @@
+/* pdfland 01 — компоненты: кнопка, иконка-ссылка, плашки, карточки, цена, мета, аккордеон */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-text-body);
+  font-family: var(--font-main);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img { display: block; max-width: none; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+b, strong { font-weight: var(--fw-bold); color: var(--c-text); }
+a { color: inherit; text-decoration: none; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--c-green-tag); outline-offset: 3px; }
+p, li, h1, h2, h3, summary { hyphens: auto; overflow-wrap: break-word; }
+
+/* Button / Primary — красная «объёмная» кнопка. Классы .is-hover/.is-active — только для витрины components.html */
+.btn {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  width: 315px; height: 80px;
+  padding: 0 24px;
+  border: 0; border-radius: var(--r-lg);
+  background:
+    radial-gradient(60% 90% at 50% 18%, var(--c-red-light) 0%, rgba(248, 107, 108, 0) 70%),
+    var(--c-red);
+  box-shadow: var(--sh-btn);
+  color: #fff;
+  font: var(--fw-bold) var(--fs-btn)/1 var(--font-main);
+  letter-spacing: var(--ls-btn);
+  text-transform: uppercase;
+  text-align: center;
+  cursor: pointer;
+  transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), filter var(--t-fast) var(--ease);
+}
+.btn:hover, .btn.is-hover { transform: translateY(2px); box-shadow: var(--sh-btn-hover); filter: saturate(1.08) brightness(1.03); }
+.btn:active, .btn.is-active { transform: translateY(5px); box-shadow: 0 1px 0 var(--c-red-edge), 0 6px 12px rgba(240, 60, 62, .25); }
+.btn--wide { width: 355px; height: 94px; }
+
+/* Icon link — квадрат соцсети */
+.icon-link {
+  display: grid; place-items: center;
+  width: 38px; height: 38px;
+  border: 1.5px solid var(--c-green-icon); border-radius: var(--r-sm);
+  background: rgba(255, 255, 255, .6);
+  transition: background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+.icon-link img { width: 18px; height: 18px; }
+.icon-link:hover, .icon-link.is-hover { background: #fff; transform: translateY(-2px); box-shadow: var(--sh-soft); }
+
+/* Overline — надзаголовок капсом (так в оригинале) */
+.overline {
+  font-size: var(--fs-overline); font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-overline); line-height: 1;
+  color: var(--c-text-faint); text-transform: uppercase; white-space: nowrap;
+}
+
+/* Name tag — зелёная плашка с именем и «ушком» */
+.name-tag {
+  position: relative;
+  width: 125px; padding: 22px 8px 18px;
+  border-radius: var(--r-xl);
+  background: var(--c-green-tag);
+  box-shadow: 0 10px 24px rgba(70, 95, 65, .18);
+  color: #fff; text-align: center;
+}
+.name-tag::before {
+  content: ""; position: absolute; left: 50%; top: -8px;
+  width: 18px; height: 18px; margin-left: -9px;
+  border-radius: 50%; background: var(--c-green-tag); border: 3px solid #fff;
+}
+.name-tag__name { display: block; font-size: 16px; line-height: 22px; font-weight: var(--fw-semibold); }
+.name-tag__role { display: block; margin-top: 6px; font-size: var(--fs-xs); line-height: 14px; opacity: .85; }
+
+/* Chip — плоская зелёная плашка */
+.chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 37px; padding: 0 16px;
+  border-radius: var(--r-sm);
+  background: var(--c-green-tag); color: #fff;
+  font-size: var(--fs-small); line-height: 1; white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(70, 95, 65, .16);
+}
+
+/* Stat card — карточка с иконкой и цифрой */
+.stat {
+  display: flex; align-items: center; gap: 10px;
+  padding: 16px 16px 16px 18px;
+  border-radius: var(--r-md);
+  background: var(--c-card-glass);
+  box-shadow: var(--sh-soft);
+  transition: transform var(--t) var(--ease), box-shadow var(--t) var(--ease);
+}
+.stat:hover, .stat.is-hover { transform: translateY(-3px); box-shadow: var(--sh-card); }
+.stat__icon { width: 36px; height: 36px; flex: none; }
+.stat__num { display: block; font-size: 24px; line-height: 26px; font-weight: var(--fw-bold); color: var(--c-green-num); }
+.stat__text { display: block; white-space: nowrap; margin-top: 4px; font-size: var(--fs-small); line-height: 17px; color: var(--c-text-muted); }
+.stat__text b { font-weight: var(--fw-semibold); color: #555; }
+
+/* Big number card — белая карточка с узкой цифрой */
+.big-num {
+  width: 154px; padding: 30px 12px 60px;
+  border-radius: var(--r-md); background: #fff; text-align: right;
+}
+.big-num__num { display: block; font: 300 64px/56px var(--font-digits); letter-spacing: -.02em; color: var(--c-green-num); }
+.big-num__text { display: block; margin-top: 12px; font-size: var(--fs-body); line-height: 21.5px; color: var(--c-text-muted); }
+
+/* Check list */
+.check-list li { position: relative; padding-left: 26px; font-size: var(--fs-body); line-height: 20px; color: var(--c-text-body); }
+.check-list li + li { margin-top: 15px; }
+.check-list li::before {
+  content: ""; position: absolute; left: 0; top: 5px; width: 15px; height: 15px;
+  background: url("../assets/icons/icon-check-circle.svg") center / contain no-repeat;
+}
+.check-list b { font-weight: var(--fw-bold); }
+
+/* Tick list — белые галочки на зелёном */
+.tick-list li { position: relative; padding-left: 16px; font-size: var(--fs-body-s); line-height: 23.5px; color: rgba(255, 255, 255, .78); }
+.tick-list li::before {
+  content: ""; position: absolute; left: 0; top: 8px; width: 11px; height: 11px;
+  background: url("../assets/icons/icon-check.svg") center / contain no-repeat;
+}
+
+/* Meta — иконка часов + подпись + значение */
+.meta { display: flex; align-items: center; gap: 14px; }
+.meta__icon { width: 30px; height: 30px; flex: none; }
+.meta__label { display: block; font-size: var(--fs-xs); line-height: 14px; color: var(--c-text-faint); }
+.meta__value { display: block; font-size: 12.5px; line-height: 17px; font-weight: var(--fw-semibold); color: #222; }
+
+/* Price */
+.price { display: flex; align-items: center; gap: 14px; }
+.price__num { font-size: var(--fs-title); line-height: 1; font-weight: var(--fw-bold); color: #111; white-space: nowrap; }
+.price__label { font-size: var(--fs-xs); line-height: 13px; color: #555; }
+
+/* Pill — белая плашка-метка */
+.pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--r-sm); background: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .08);
+}
+
+/* Accordion (FAQ) */
+.faq-item + .faq-item { margin-top: 14px; }
+.faq-item summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 59px; padding: 10px 32px 10px 24px;
+  border-radius: var(--r-sm); background: var(--c-beige);
+  font-size: 14.5px; line-height: 20px; color: var(--c-text-question);
+  list-style: none; cursor: pointer;
+  transition: background var(--t-fast) var(--ease);
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary:hover, .faq-item summary.is-hover { background: #efe0d5; }
+.faq-item summary::after {
+  content: ""; flex: none; width: 22px; height: 22px; border-radius: 50%;
+  background: #fff url("../assets/icons/icon-chevron-down.svg") center / 12px no-repeat;
+  transition: transform var(--t) var(--ease);
+}
+.faq-item[open] summary::after { transform: rotate(180deg); }
+.faq-item__answer {
+  margin-top: 14px; padding: 18px 24px 16px 27px;
+  border-radius: var(--r-sm); background: var(--c-surface-2);
+  font-size: 12px; line-height: 19.5px; color: var(--c-text-answer);
+}
+.faq-item[open] .faq-item__answer { animation: faq-open var(--t) var(--ease); }
+@keyframes faq-open { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

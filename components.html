@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Компоненты, pdfland 01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Oswald:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
+<style>
+  .kit { max-width: 1100px; margin: 0 auto; padding: 48px 20px 80px; }
+  .kit h1 { font-size: 32px; line-height: 40px; font-weight: 600; color: var(--c-text); }
+  .kit > p { margin-top: 8px; color: var(--c-text-muted); }
+  .kit section { margin-top: 48px; }
+  .kit h2 { font-size: 20px; line-height: 28px; font-weight: 600; color: var(--c-text); }
+  .kit__row { display: flex; flex-wrap: wrap; gap: 28px 32px; align-items: flex-start; margin-top: 18px; }
+  .kit__cell { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+  .kit__cap { font-size: 12px; line-height: 16px; color: var(--c-text-faint); }
+  .kit__green { padding: 24px; border-radius: var(--r-lg); background: var(--c-green); }
+  .kit__swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin-top: 18px; }
+  .kit__sw { border-radius: var(--r-md); overflow: hidden; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
+  .kit__sw i { display: block; height: 56px; }
+  .kit__sw span { display: block; padding: 8px 10px; font-size: 12px; line-height: 16px; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+  .kit__type p + p { margin-top: 14px; }
+  .kit .faq-item { width: min(436px, 100%); }
+  .kit .overline { white-space: normal; line-height: 1.5; }
+  @media (max-width: 600px) { .kit .btn { width: 100%; max-width: 315px; } }
+</style>
+</head>
+<body>
+<main class="kit">
+  <h1>Компоненты pdfland 01</h1>
+  <p>Все состояния: обычное, наведение, нажатие. Токены в css/tokens.css, стили в css/components.css.</p>
+
+  <section aria-labelledby="k-colors">
+    <h2 id="k-colors">Цвета</h2>
+    <div class="kit__swatches">
+      <div class="kit__sw"><i style="background:var(--c-red)"></i><span>--c-red #F03C3E</span></div>
+      <div class="kit__sw"><i style="background:var(--c-red-edge)"></i><span>--c-red-edge #C9282B</span></div>
+      <div class="kit__sw"><i style="background:var(--c-green)"></i><span>--c-green #94B090</span></div>
+      <div class="kit__sw"><i style="background:var(--c-green-tag)"></i><span>--c-green-tag #93AE8F</span></div>
+      <div class="kit__sw"><i style="background:var(--c-green-ink)"></i><span>--c-green-ink #6B7E66</span></div>
+      <div class="kit__sw"><i style="background:var(--c-beige)"></i><span>--c-beige #F3E8E0</span></div>
+      <div class="kit__sw"><i style="background:var(--c-surface)"></i><span>--c-surface #F2F2F2</span></div>
+      <div class="kit__sw"><i style="background:var(--c-text)"></i><span>--c-text #2E2E2E</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="k-type">
+    <h2 id="k-type">Шрифты</h2>
+    <div class="kit__type" style="margin-top:18px">
+      <p style="font-size:40px;line-height:48px;font-weight:300;color:var(--c-text)">Заголовок H1/H2, 40 <b>Manrope 700</b></p>
+      <p style="font-size:24px;line-height:32px;color:var(--c-text)">Заголовок карточки, 24</p>
+      <p>Текст 15/25.5, Manrope 400. <b>Выделение 700.</b></p>
+      <p style="font:300 64px/56px var(--font-digits);color:var(--c-green-num)">1000 <span style="font-size:16px;font-family:var(--font-main);color:var(--c-text-muted)">Oswald 300 для цифр</span></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="k-btn">
+    <h2 id="k-btn">Кнопка</h2>
+    <div class="kit__row">
+      <div class="kit__cell"><a class="btn" href="#k-btn">Хочу трансформацию</a><span class="kit__cap">обычное</span></div>
+      <div class="kit__cell"><a class="btn is-hover" href="#k-btn">Хочу трансформацию</a><span class="kit__cap">наведение</span></div>
+      <div class="kit__cell"><a class="btn is-active" href="#k-btn">Хочу трансформацию</a><span class="kit__cap">нажатие</span></div>
+      <div class="kit__cell"><a class="btn btn--wide" href="#k-btn">Хочу трансформацию</a><span class="kit__cap">широкая, 355×94</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="k-icon">
+    <h2 id="k-icon">Иконка-ссылка</h2>
+    <div class="kit__row">
+      <div class="kit__cell"><a class="icon-link" href="#k-icon" aria-label="ВКонтакте"><img src="assets/icons/icon-vk.svg" alt=""></a><span class="kit__cap">обычное</span></div>
+      <div class="kit__cell"><a class="icon-link is-hover" href="#k-icon" aria-label="Telegram"><img src="assets/icons/icon-telegram.svg" alt=""></a><span class="kit__cap">наведение</span></div>
+      <div class="kit__cell"><a class="icon-link" href="#k-icon" aria-label="WhatsApp"><img src="assets/icons/icon-whatsapp.svg" alt=""></a><span class="kit__cap">WhatsApp</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="k-tags">
+    <h2 id="k-tags">Плашки</h2>
+    <div class="kit__row">
+      <div class="kit__cell"><p class="overline">Анна Светлова • коуч по личной трансформации</p><span class="kit__cap">надзаголовок</span></div>
+      <div class="kit__cell"><p class="name-tag"><span class="name-tag__name">Анна<br>Светлова</span><span class="name-tag__role">Нейрокоуч,<br>член ICI</span></p><span class="kit__cap">плашка с именем</span></div>
+      <div class="kit__cell"><p class="chip">Коуч по личной трансформации</p><span class="kit__cap">чип</span></div>
+      <div class="kit__cell"><p class="pill" style="padding:8px 14px;color:var(--c-red-text);font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase">Нового поколения</p><span class="kit__cap">белая метка</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="k-cards">
+    <h2 id="k-cards">Карточки с цифрами</h2>
+    <div class="kit__row">
+      <div class="kit__cell"><div class="stat"><img class="stat__icon" src="assets/icons/icon-calendar.svg" alt=""><p><span class="stat__num">1825</span><span class="stat__text"><b>дней практики</b><br>с клиентами</span></p></div><span class="kit__cap">обычное</span></div>
+      <div class="kit__cell"><div class="stat is-hover"><img class="stat__icon" src="assets/icons/icon-user.svg" alt=""><p><span class="stat__num">1000</span><span class="stat__text"><b>женщин нашли</b><br><b>себя</b> со мной</span></p></div><span class="kit__cap">наведение</span></div>
+      <div class="kit__cell"><div class="big-num" style="box-shadow:var(--sh-soft)"><span class="big-num__num">1000</span><span class="big-num__text">женщинам<br>помогла<br>найти себя</span></div><span class="kit__cap">крупная цифра</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="k-lists">
+    <h2 id="k-lists">Списки, мета и цена</h2>
+    <div class="kit__row">
+      <div class="kit__cell"><ul class="check-list"><li><b>Член международной ассоциации</b> коучей (ICI)</li><li><b>Специалист в области нейрокоучинга</b></li></ul><span class="kit__cap">список с кругом</span></div>
+      <div class="kit__cell kit__green"><ul class="tick-list"><li>понять, что ты хочешь и что мешает,</li><li>получить подсказки у своего подсознания</li></ul></div>
+      <div class="kit__cell"><div class="meta"><img class="meta__icon" src="assets/icons/icon-clock.svg" alt=""><p><span class="meta__label">Формат:</span><span class="meta__value">Онлайн-консультация</span></p></div><span class="kit__cap">мета</span></div>
+      <div class="kit__cell"><p class="price"><span class="price__num">10.000₽</span><span class="price__label">Стоимость<br>участия</span></p><span class="kit__cap">цена</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="k-faq">
+    <h2 id="k-faq">Аккордеон</h2>
+    <div class="kit__row">
+      <div class="kit__cell">
+        <details class="faq-item" open><summary>Что такое трансформационная игра?</summary><p class="faq-item__answer">Открытое состояние: ответ на сером фоне.</p></details>
+        <span class="kit__cap">открыт</span>
+      </div>
+      <div class="kit__cell">
+        <details class="faq-item"><summary>Сколько раз можно играть?</summary><p class="faq-item__answer">Ответ.</p></details>
+        <span class="kit__cap">закрыт</span>
+        <details class="faq-item"><summary class="is-hover">Как составлять запрос?</summary><p class="faq-item__answer">Ответ.</p></details>
+        <span class="kit__cap">наведение</span>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

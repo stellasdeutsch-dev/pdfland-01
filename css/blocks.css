@@ -1,0 +1,287 @@
+/* pdfland 01 — блоки.
+   Десктоп (≥1200): «сцена» 1440 px, элементы стоят по координатам эталона.
+   Планшет/телефон (<1200): обычный поток, сетка по мобильным макетам из кейса. */
+
+.sec { position: relative; overflow: hidden; }
+.stage { position: relative; width: var(--stage); height: 100%; margin: 0 auto; }
+.sec-title { font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: var(--fw-light); color: var(--c-text); text-align: center; }
+.sec-title b { font-weight: var(--fw-bold); }
+
+/* ============ DESKTOP ============ */
+@media (min-width: 1200px) {
+  .stage { position: relative; left: 50%; margin-left: calc(var(--stage) / -2); }
+  .stage > * { position: absolute; }
+
+  /* --- Hero (0…720) --- */
+  .hero { height: 720px; }
+  .hero__bg { left: 0; top: 0; }
+  .hero__panel { display: none; }
+  .hero__top { left: 275px; top: 18px; display: flex; align-items: center; }
+  .hero__logo { width: 59px; height: 70px; mix-blend-mode: multiply; }
+  .hero__social { display: flex; gap: 26px; margin-left: 49px; margin-top: -3px; }
+  .hero__text { left: 282px; top: 0; width: 470px; height: 720px; }
+  .hero__text > * { position: absolute; left: 0; }
+  .hero__overline { top: 155px; }
+  .hero__title { top: 180px; font-size: 39px; line-height: var(--lh-h1); font-weight: var(--fw-light); color: var(--c-text); letter-spacing: -.01em; white-space: nowrap; }
+  .hero__title b { font-weight: var(--fw-bold); letter-spacing: -.025em; }
+  .hero__help { top: 349px; left: 44px; }
+  .hero__btn { top: 487px; }
+  .hero__visual { left: 0; top: 0; width: 1440px; height: 720px; pointer-events: none; }
+  .hero__visual > * { position: absolute; pointer-events: auto; }
+  .hero__num { left: 1003px; top: 180px; height: 230px; }
+  .hero__photo { left: 640px; top: 56px; }
+  .hero__tag { left: 970px; top: 445px; }
+  .hero__mouse { left: 692px; top: 667px; }
+
+  /* --- About (720…1540) --- */
+  .about { height: 820px; }
+  .about__bg { left: 0; top: 0; }
+  .about__visual { left: 0; top: 0; width: 1440px; height: 820px; }
+  .about__visual > * { position: absolute; }
+  .about__photo { left: 448px; top: 188px; }
+  .about__stat1 { left: 280px; top: 255px; width: 166px; height: 92px; }
+  .about__stat2 { left: 328px; top: 430px; width: 172px; height: 70px; padding-left: 22px; }
+  .about__chip { left: 426px; top: 545px; width: 211px; }
+  .about__text { left: 806px; top: 0; width: 360px; height: 820px; }
+  .about__text > * { position: absolute; left: 0; }
+  .about__title { top: 179px; }
+  .about__list { top: 253px; width: 360px; }
+  .about__card { top: 458px; left: -1px; }
+  .about__btn { top: 663px; left: -2px; }
+
+  /* --- Муза (1540…2340) --- */
+  .muza { height: 800px; }
+  .muza__ribbon { mix-blend-mode: multiply; }
+  .muza__ribbon--r { left: 1150px; top: 80px; }
+  .muza__ribbon--l { left: 0; top: 640px; }
+  .muza__card { left: 282px; top: 59px; width: 876px; height: 666px; }
+  .muza__card > * { position: absolute; }
+  .muza__label { left: 58px; top: 42px; }
+  .muza__title { left: 58px; top: 92px; width: 600px; white-space: nowrap; z-index: 2; }
+  .muza__new { left: 60px; top: 184px; }
+  .muza__lead { left: 75px; top: 244px; }
+  .muza__list { left: 76px; top: 282px; }
+  .muza__practice { left: 58px; top: 371px; width: 380px; }
+  .muza__practice::before { top: 0; }
+  .muza__note { left: 58px; top: 482px; }
+  .muza__hand { left: 448px; top: 101px; z-index: 0; }
+  .muza__lead, .muza__list, .muza__practice, .muza__note { z-index: 1; }
+  .muza__buy { left: 480px; top: 623px; width: 478px; height: 152px; }
+  .muza__buy > * { position: absolute; }
+  .muza__slogan { left: 93px; top: 0; }
+  .muza__box { left: 0; top: 27px; }
+
+  /* --- Услуги (2340…3420) --- */
+  .services { height: 1080px; }
+  .services::before { content: ""; position: absolute; inset: 0; background:
+      radial-gradient(420px 520px at 120px 560px, rgba(255, 228, 228, .75), rgba(255, 228, 228, 0) 70%),
+      radial-gradient(380px 420px at calc(50% + 620px) 720px, rgba(232, 238, 228, .9), rgba(232, 238, 228, 0) 70%); }
+  .services__ribbon { mix-blend-mode: multiply; }
+  .services__ribbon--l { left: 0; top: 340px; }
+  .services__ribbon--r { left: 1170px; top: 580px; }
+  .services__title { left: 0; top: 80px; width: 1440px; }
+  .service { left: 270px; width: 888px; }
+  .service--1 { top: 230px; height: 415px; }
+  .service--2 { top: 660px; height: 385px; }
+  .service__visual { position: absolute; left: 0; top: 0; }
+  .service__visual > img { position: absolute; left: 0; top: 0; }
+  .service--1 .service__img { top: -25px; mix-blend-mode: multiply; z-index: 2; }
+  .service__phone { left: 60px !important; top: -25px !important; z-index: 3; }
+  .service__circle { left: -35px !important; mix-blend-mode: multiply; z-index: 2; }
+  .service--2 .service__img { left: -35px; z-index: 3; }
+  .service__body { z-index: 1; }
+  .service__body { position: absolute; left: 260px; width: 628px; height: 358px; padding: 34px 0 0 190px; border-radius: var(--r-lg); background: var(--c-surface); }
+  .service--1 .service__body { top: 42px; }
+  .service--2 .service__body { top: 5px; }
+  .service__title { font-size: var(--fs-title); line-height: 30px; font-weight: var(--fw-medium); color: var(--c-text); }
+  .service__desc { margin-top: 12px; font-size: var(--fs-body-l); line-height: 23.5px; font-weight: var(--fw-medium); color: #222; white-space: nowrap; }
+  .service__meta { display: flex; gap: 0; margin-top: 22px; }
+  .service__meta .meta { width: 203px; }
+  .service__price { margin-top: 16px; margin-left: 2px; gap: 18px; }
+  .service__btn { margin-top: 16px; margin-left: 2px; }
+
+  /* --- FAQ (3420…4270) --- */
+  .faq { height: 850px; }
+  .faq__title { left: 0; top: 39px; width: 1440px; }
+  .faq__visual { left: 0; top: 0; width: 1440px; height: 850px; }
+  .faq__visual > * { position: absolute; }
+  .faq__badge { left: 282px; top: 221px; }
+  .faq__photo { left: 225px; top: 213px; }
+  .faq__tag { left: 578px; top: 438px; }
+  .faq__list { left: 721px; top: 207px; width: 436px; }
+
+  .br-m { display: none; }
+}
+
+/* ============ ОБЩЕЕ (все ширины) ============ */
+.hero__help-title { display: flex; align-items: center; gap: 6px; font-size: 16px; line-height: 20px; font-weight: 800; color: var(--c-red-text); }
+.hero__help-text { margin-top: 10px; font-size: var(--fs-body); line-height: var(--lh-body); color: #5a5a5a; }
+.hero__help-text b { font-weight: var(--fw-bold); color: #262626; }
+.hero__mouse { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #fff; box-shadow: 0 4px 14px rgba(0, 0, 0, .05); transition: transform var(--t) var(--ease); }
+.hero__mouse:hover { transform: translateY(3px); }
+
+.about__title { font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: var(--fw-semibold); color: var(--c-text); white-space: nowrap; }
+.about__card { width: 353px; padding: 48px 20px 18px 25px; border-radius: var(--r-md); background: rgba(250, 250, 250, .82); font-size: var(--fs-body); line-height: 25.5px; color: var(--c-text-body); }
+.about__card b { font-weight: var(--fw-semibold); }
+.about__mark { position: absolute; left: 6px; top: 0; }
+.about__card { position: relative; }
+.stat__icon--user { width: 28px; height: 36px; }
+
+.muza__card { border-radius: var(--r-2xl); background: var(--c-green); overflow: hidden; color: #fff; }
+.muza__label { display: inline-flex; align-items: center; height: 31px; padding: 0 16px 0 20px; border-radius: var(--r-sm); background: rgba(255, 255, 255, .18); font-size: var(--fs-small); color: rgba(255, 255, 255, .95); white-space: nowrap; }
+.muza__title { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: var(--fw-semibold); color: #fff; }
+.muza__new { height: 42px; padding: 0 30px; color: var(--c-red-text); font-size: 17px; font-weight: var(--fw-bold); letter-spacing: .18em; text-transform: uppercase; }
+.muza__lead { font-size: var(--fs-lead); line-height: 26px; font-weight: var(--fw-medium); color: #fff; }
+.muza__practice { display: flex; align-items: center; gap: 4px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .35); }
+.muza__practice img { flex: none; }
+.muza__practice p { font-size: var(--fs-body-s); line-height: 20px; color: rgba(255, 255, 255, .78); margin-left: 6px; }
+.muza__practice b { color: #fff; font-weight: var(--fw-semibold); }
+.muza__note { font-size: var(--fs-body-l); line-height: 24px; font-weight: var(--fw-semibold); color: #fff; }
+.muza__slogan { height: 34px; padding: 0 12px; color: var(--c-green-ink); font-size: 17px; font-weight: var(--fw-semibold); z-index: 1; }
+.muza__box { display: flex; align-items: center; gap: 22px; width: 478px; height: 125px; padding: 0 0 0 23px; border-radius: var(--r-lg); background: var(--c-surface-3); }
+.muza__btn { width: 314px; }
+.muza__price { display: flex; flex-direction: column; gap: 8px; }
+.muza__price .price__label { font-size: 12px; color: #444; }
+.muza__price .price__num { font-size: var(--fs-title); }
+
+.service { transition: transform var(--t) var(--ease); }
+.service__body { transition: box-shadow var(--t) var(--ease); }
+.service:hover .service__body { box-shadow: var(--sh-card); }
+
+.faq__badge { position: relative; width: 188px; height: 188px; border-radius: 50%; background: var(--c-green-tag); color: #fff; text-align: center; }
+.faq__ring { position: absolute; inset: 0; width: 188px; height: 188px; animation: ring-spin 40s linear infinite; }
+.faq__ring text { fill: rgba(255, 255, 255, .45); font: 600 9.5px var(--font-main); letter-spacing: .22em; }
+@keyframes ring-spin { to { transform: rotate(360deg); } }
+.faq__badge-icon { position: absolute; left: 82px; top: 38px; }
+.faq__badge-icon { filter: brightness(0) invert(1); }
+.faq__badge-num { position: absolute; left: 0; right: 0; top: 66px; font-size: 30px; line-height: 34px; font-weight: var(--fw-bold); }
+.faq__badge-text { position: absolute; left: 0; right: 0; top: 104px; font-size: 12.5px; line-height: 17px; font-weight: var(--fw-semibold); }
+.faq__badge-text br + * { font-weight: 400; }
+.faq__tag { width: 114px; padding: 16px 4px 18px; border-radius: var(--r-md); background: rgba(255, 255, 255, .55); text-align: center; }
+.faq__tag-name { display: block; font-size: 16px; line-height: 22px; font-weight: var(--fw-semibold); color: #454545; }
+.faq__tag-role { display: block; margin-top: 6px; font-size: var(--fs-xs); line-height: 14px; color: #7b7b7b; }
+
+/* ============ ПЛАНШЕТ и ТЕЛЕФОН (<1200) ============ */
+@media (max-width: 1199.98px) {
+  .stage { width: auto; max-width: 680px; padding: 0 var(--gutter); }
+  .br-d { display: none; }
+  .sec { padding: 56px 0; }
+  .sec-title { font-size: 28px; line-height: 36px; }
+
+  /* Hero */
+  .hero { padding-top: 24px; padding-bottom: 48px; }
+  .hero__bg, .hero__mouse { display: none; }
+  .hero__top { display: flex; align-items: center; justify-content: space-between; }
+  .hero__logo { width: 44px; height: 52px; mix-blend-mode: multiply; }
+  .hero__social { display: flex; gap: 14px; }
+  .hero__text { margin-top: 24px; text-align: center; }
+  .hero__overline { font-size: 8px; letter-spacing: .14em; white-space: normal; }
+  .hero__title { margin-top: 14px; font-size: 27px; line-height: 34px; font-weight: var(--fw-light); color: var(--c-text); }
+  .hero__title b { font-weight: var(--fw-bold); }
+  .hero__help { max-width: 330px; margin: 22px auto 0; text-align: left; }
+  .hero__help-title { font-size: 14px; }
+  .hero__help-text { font-size: 13px; line-height: 22px; }
+  .hero__btn { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 0; width: auto; }
+  .hero .stage { position: relative; padding-bottom: 96px; }
+  .hero__visual { position: relative; height: 430px; margin-top: 18px; }
+  .hero__panel { display: block; position: absolute; left: 50%; right: -40px; top: 40px; height: 380px; border-top-left-radius: 70px; background: var(--c-green-panel); opacity: 0; }
+  .hero__photo { position: absolute; left: 50%; top: 0; width: 345px; height: auto; margin-left: -190px; }
+  .hero__num { position: absolute; right: 0; top: 60px; width: 120px; padding: 20px 10px 30px; box-shadow: var(--sh-soft); }
+  .hero__num .big-num__num { font-size: 50px; line-height: 44px; }
+  .hero__num .big-num__text { font-size: 13px; line-height: 18px; }
+  .hero__tag { position: absolute; left: 0; top: 270px; width: 112px; }
+
+  /* About */
+  .about__bg { display: none; }
+  .about .stage { display: flex; flex-direction: column; }
+  .about__text { display: contents; }
+  .about__title { order: 1; font-size: 30px; line-height: 38px; text-align: left; white-space: normal; }
+  .about__list { order: 2; margin-top: 22px; }
+  /* фон и вырезка в одном масштабе k = 640/820, иначе на фоне виден второй силуэт */
+  .about__visual { order: 3; position: relative; height: 470px; margin: 28px calc(var(--gutter) * -1) 0; overflow: hidden; }
+  .about__visual::before { content: ""; position: absolute; left: 50%; top: -134px; width: 1124px; height: 640px; margin-left: -467px; background: url("../assets/img/01_img_03.webp") 0 0 / 100% 100% no-repeat; }
+  .about__photo { position: absolute; left: 50%; top: 13px; width: 234px; height: auto; margin-left: -117px; }
+  .about__stat1 { position: absolute; left: var(--gutter); top: 210px; }
+  .about__stat2 { position: absolute; right: var(--gutter); top: 300px; }
+  .about__chip { position: absolute; left: 50%; bottom: 36px; transform: translateX(-50%); }
+  .about__card { order: 4; width: 100%; margin-top: -10px; }
+  .about__btn { order: 5; width: 100%; margin-top: 24px; }
+
+  /* Муза */
+  .muza .stage { position: relative; }
+  .muza__ribbon { position: absolute; mix-blend-mode: multiply; opacity: .9; }
+  .muza__ribbon--r { right: -150px; top: 140px; width: 220px; height: auto; }
+  .muza__ribbon--l { left: -160px; bottom: 120px; width: 320px; height: auto; }
+  .muza__card { position: relative; padding: 32px 22px 0; border-radius: 30px; text-align: center; }
+  .muza__label { padding: 0 14px; font-size: 11px; height: 28px; }
+  .muza__title { margin-top: 18px; font-size: 18px; line-height: 24px; font-weight: var(--fw-light); }
+  .muza__name { display: block; font-size: 36px; line-height: 46px; font-weight: var(--fw-semibold); }
+  .muza__dash { display: none; }
+  .muza__new { height: 26px; margin-top: 10px; padding: 0 12px; font-size: 11px; }
+  .muza__lead { margin-top: 30px; text-align: left; font-size: 22px; }
+  .muza__list { margin-top: 10px; text-align: left; }
+  .muza__list li { font-size: 13px; line-height: 22px; }
+  .muza__practice { margin-top: 18px; text-align: left; }
+  .muza__practice img { width: 50px; height: auto; }
+  .muza__practice p { font-size: 12px; line-height: 17px; }
+  .muza__note { display: none; }
+  .muza__hand { width: 280px; height: auto; margin: 22px auto 0; }
+  .muza__buy { position: relative; margin: -60px 14px 0; text-align: center; }
+  .muza__slogan { position: relative; top: 14px; font-size: 13px; height: 28px; }
+  .muza__box { width: auto; height: auto; padding: 22px 16px 16px; gap: 14px; }
+  .muza__btn { flex: 1; width: auto; height: 64px; font-size: 11px; letter-spacing: .16em; }
+  .muza__price { text-align: left; gap: 4px; }
+  .muza__price .price__label { font-size: 10px; }
+  .muza__price .price__num { font-size: 20px; }
+
+  /* Услуги */
+  .services__ribbon { display: none; }
+  .services__title { margin-bottom: 8px; }
+  .service { position: relative; margin-top: 40px; text-align: left; }
+  .service__visual { position: relative; height: 300px; margin-bottom: -90px; } /* без z-index: иначе multiply не смешивается с карточкой */
+  .service__visual > img { position: absolute; left: 50%; top: 0; height: auto; }
+  .service--1 .service__img { width: 285px; margin-left: -142px; mix-blend-mode: multiply; }
+  .service__circle { width: 329px; margin-left: -170px; mix-blend-mode: multiply; }
+  .service--2 .service__img { width: 340px; margin-left: -170px; }
+  .service__phone { width: 197px; margin-left: -98px; }
+  .service__body { padding: 110px 22px 0; border-radius: 20px; background: var(--c-surface); }
+  .service__title { font-size: 22px; line-height: 28px; font-weight: var(--fw-medium); color: var(--c-text); }
+  .service__desc { margin-top: 10px; font-size: 14px; line-height: 21px; color: #222; }
+  .service__meta { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; margin-top: 22px; }
+  .service__meta .meta { gap: 10px; }
+  .service__price { justify-content: center; margin-top: 26px; }
+  .service__btn { width: auto; margin: 22px -10px 0; transform: translateY(24px); }
+  .service__btn:hover { transform: translateY(26px); }
+  .service__btn:active { transform: translateY(29px); }
+  .service + .service { margin-top: 72px; }
+
+  /* FAQ */
+  .faq { padding-top: 64px; }
+  .faq__visual { display: none; }
+  .faq__list { margin-top: 32px; }
+  .faq-item summary { padding: 14px 18px 14px 20px; font-size: 14px; }
+  .faq-item__answer { padding: 18px 20px; }
+}
+
+@media (min-width: 640px) and (max-width: 1199.98px) {
+  .hero__title { font-size: 38px; line-height: 46px; }
+  .hero__overline { font-size: 10px; }
+  .hero__help { max-width: 420px; }
+  .hero__help-text { font-size: 15px; line-height: 25px; }
+  .hero__visual { height: 560px; }
+  .hero__photo { width: 450px; margin-left: -250px; }
+  .hero__num { right: 30px; }
+  .hero__tag { left: 40px; top: 360px; }
+  .about__visual { height: 560px; }
+  .about__visual::before { top: -157px; width: 1335px; height: 760px; margin-left: -554px; }  /* k = 760/820 */
+  .about__photo { top: 17px; width: 278px; margin-left: -139px; }
+  .about__stat1 { left: 60px; }
+  .about__stat2 { right: 60px; }
+  .sec-title { font-size: 34px; line-height: 44px; }
+  .muza__card { padding: 44px 60px 0; }
+  .muza__title { font-size: 22px; line-height: 30px; }
+  .muza__name { font-size: 44px; line-height: 56px; }
+  .muza__hand { width: 327px; }
+  .muza__buy { margin: -60px 60px 0; }
+}
+
